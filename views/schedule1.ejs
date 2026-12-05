@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> 📃 MY TRIP SCHEDULE 📃 | 자신만의 일정을 추가하세요 </title>
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="./img/svg/logo.svg" type="image/x-icon">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Your Custom styles -->
+  <link rel="stylesheet" href="C:\Users\82107\OneDrive\바탕 화면\p프로젝트\Trip\src\style.min.css">
+  <script type="text/javascript" src="https://openapi.map.naver.com/openapi/v3/maps.js?ncpClientId=1phccio0oi"></script>
+  <!-- jQuery and jQuery UI for sortable functionality -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+  <style>
+    body {
+      font-size: 18px;
+      background-color: #f5f5f5;
+    }
+
+    .main-title {
+      background-color: rgb(227, 227, 234);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .navbar {
+      background-color: #032a51;
+    }
+
+    .navbar-brand,
+    .navbar-toggler-icon {
+      color: white;
+    }
+
+    .stat-cards-info {
+      font-size: 18px;
+      padding: 20px;
+    }
+
+    .chart {
+      background-color: #18013a00;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .stat-cards-item {
+      width: 420%;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: auto;
+      margin-left: auto;
+    }
+
+    button[type="submit"] {
+      font-size: 17px;
+      padding: 10px 20px;
+      margin-top: 10px;
+    }
+
+    .stat-cards-info__num {
+      font-size: 22px;
+    }
+
+    .stat-cards-info__title {
+      font-size: 22px;
+    }
+
+    .users-table {
+      margin-left: 200px;
+    }
+
+    .users-table th,
+    .users-table td {
+      font-size: 18px;
+    }
+
+    .users-table-info {
+      font-size: 20px;
+    }
+
+    .top-cat-title h3,
+    .top-cat-title p,
+    .top-cat-list__title {
+      font-size: 18px;
+    }
+
+    form button[type="submit"] {
+      font-size: 15px;
+    }
+    
+    
+
+    .map-section {
+      margin-top: 20px;
+      margin-left: 200px;
+      margin-bottom: 20px;
+    }
+
+    .white-block {
+      max-width: 250px;
+      margin-left: 10px;
+      margin-right: auto;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #fff;
+    }
+
+    #map {
+          width: 100%;
+          height: 400px;
+      }
+
+      #markerList {
+          list-style: none;
+          padding: 0;
+          display: flex;
+      }
+
+      #markerList li {
+          margin-right: 10px;
+      }
+
+      #markerList img {
+          width: 32px;
+          height: 32px;
+          cursor: pointer;
+      }
+
+      .marker-image {
+      cursor: move;
+    }
+
+      /* #infoTable {
+          border-collapse: collapse;
+          width: 100%;
+          margin-top: 10px;
+      }
+
+      #infoTable th, #infoTable td {
+          border: 1px solid #ddd;
+          padding: 8px;
+          text-align: left;
+      }
+
+      #infoTable th {
+          background-color: #f2f2f2;
+      } */
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="navbar navbar-dark bg-dark shadow-sm">
+      <div class="container">
+        <a href="/" class="navbar-brand d-flex align-items-center">
+          <strong> 나의 일정 </strong>
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="main-wrapper">
+    <!-- ! Main nav -->
+    
+    <!-- ! Main -->
+    <main class="main users chart-page" id="skip-target">
+      <div class="container">
+        <h2 class="main-title">📃 MY TRIP SCHEDULE 📃</h2>
+        
+          <div class="col-md-6 col-xl-3">
+            <article class="stat-cards-item">
+              <div class="stat-cards-icon success">
+                <i data-feather="feather" aria-hidden="true"></i>
+              </div>
+              <div class="stat-cards-info">
+                <p class="stat-cards-info__num">방문할 곳 </p>
+                <p class="stat-cards-info__title">추천 방문지 </p>
+                <button> 서울 동대문 시장 </button> 
+                <button> 동대문 거리 </button>
+                <button> 서울 홍다방 </button>
+                <button> 서울 아쿠아리움 </button>
+                <button> 롯데월드 </button>
+               
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="row">
+          <form action="/schedule" method="post">
+          <div class="col-lg-9">
+          <!-- Map Section -->
+
+          <div class="map-section">
+            <!-- 네이버 지도를 표시할 영역 -->
+            <div id="map"></div>
+
+            <!-- 마커 리스트 -->
+          <div id="markerListContainer">
+            <ul id="markerList"></ul>
+          </div>
+
+            <input type="hidden" id="markerData" value='<%= JSON.stringify(markerData) %>'>
+          </div>
+          <!-- <div class="users-table table-wrapper">
+            <table class="posts-table" id="infoTable">
+              <thead>
+                <tr class="users-table-info">
+                  <th>이미지</th>
+                  <th>방문 장소 </th>
+                  <th>방문 위치(latitude)</th>
+                  <th>카테고리(longitude)</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <button class="btn btn-outline-primary btn-sm" type="submit">저장</button>
+          </div> -->
+          
+
+
+            <div class="users-table table-wrapper">
+              <table class="posts-table" id="infoTable">
+                <thead>
+                  <tr class="users-table-info">
+                    <th>
+                      <label class="users-table__checkbox ms-20">
+                        <input type="checkbox" class="check-all">
+                      </label>
+                    </th>
+                    <th>방문 장소 </th>
+                    <th>방문 위치</th>
+                    <th>카테고리</th>
+                   
+                  </tr>
+                </thead>
+                <tbody>
+                </tbody>
+              </table>
+              <button class="btn btn-outline-primary btn-sm" type="submit">저장</button>
+            </div>
+          </div>
+          
+          <!-- <div class="col-lg-3">
+            <article class="white-block">
+              <div class="top-cat-title">
+                <h3>코스</h3>
+                <p>선택한 방문지 기반 코스 </p> 
+              </div>
+              <ul class="top-cat-list">
+                
+              </ul>
+              <form style="margin-top: auto; margin-left: auto;">
+                <button type="submit">코스 저장</button>
+              </form>
+            </article>
+           
+          </div> -->
+        </form>
+        </div>
+      </div>
+    </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // 네이버 지도 초기화
+    var map = new naver.maps.Map('map', {
+        center: new naver.maps.LatLng(37.5665, 126.9780), // 초기 중심 좌표
+        zoom: 13, // 초기 줌 레벨
+    });
+
+    // 서버에서 받아온 markerData 사용
+    var markerData = JSON.parse(document.getElementById('markerData').value);
+
+    // 이미지 파일 경로 배열
+    var imagePaths = [
+        '/images/number1.png',
+        '/images/number2.png',
+        '/images/number3.png',
+        '/images/number4.png',
+        '/images/number5.png',
+        '/images/number6.png',
+        '/images/number7.png',
+        '/images/number8.png',
+        '/images/number9.png',
+        '/images/number10.png',
+        // 추가적인 이미지 파일 경로를 배열로 추가
+    ];
+
+    // 마커 객체들을 저장할 배열
+    var markers = [];
+
+    // 테이블의 tbody 참조
+    var infoTableBody = document.querySelector('#infoTable tbody');
+
+    // 마커 리스트에 대한 참조
+    var markerList = document.getElementById('markerList');
+
+    // 마커들을 지도에 추가
+    for (var i = 0; i < markerData.length; i++) {
+        var data = markerData[i];
+
+        // 마커 생성
+        var marker = new naver.maps.Marker({
+            position: new naver.maps.LatLng(data.latitude, data.longitude),
+            map: map,
+            icon: {
+                content: '<img src="' + imagePaths[i] + '" style="width:32px;height:32px;">',
+                anchor: new naver.maps.Point(16, 16) // 이미지 앵커
+            }
+        });
+
+        // 정보창 생성
+        var infoWindow = new naver.maps.InfoWindow({
+            content: '<div style="padding:5px;">' + data.name + '</div>',
+        });
+
+        // 클로저를 사용하여 이벤트 핸들러 정의
+        (function (marker, infoWindow, position, index) {
+            // 마커를 클릭하면 정보창 열림
+            naver.maps.Event.addListener(marker, 'click', function (e) {
+                infoWindow.open(map, marker);
+                // 클릭한 마커의 위치로 지도 중심 이동
+                map.setCenter(position);
+
+                // 테이블에 정보 추가
+                addInfoToTable(markerData[index]);
+            });
+
+            // 이미지를 클릭하면 해당 마커의 정보창 열림
+            var imageElement = document.createElement('img');
+            imageElement.src = imagePaths[index];
+            imageElement.alt = 'Marker ' + (index + 1);
+            imageElement.addEventListener('click', function () {
+                naver.maps.Event.trigger(marker, 'click');
+            });
+
+            // 마커 리스트에 이미지 엘리먼트 추가
+            var listItem = document.createElement('li');
+            listItem.appendChild(imageElement);
+            markerList.appendChild(listItem);
+        })(marker, infoWindow, marker.getPosition(), i);
+
+        // 마커 객체 배열에 추가
+        markers.push(marker);
+    }
+
+    // 초기 지도 중심을 첫 번째 마커의 위치로 설정
+    map.setCenter(new naver.maps.LatLng(markerData[0].latitude, markerData[0].longitude));
+
+
+    // 삭제 함수
+function removeRow(destinationId) {
+    $('#infoTable tbody tr').each(function () {
+        var rowDestinationId = $(this).find('[name="destination_id"]').val();
+        if (rowDestinationId == destinationId) {
+            $(this).remove();
+            return false; // 반복 중단
+        }
+    });
+}
+
+    // 테이블에 정보 추가하는 함수
+    function addInfoToTable(data) {
+        var tableRow = `
+            <tr>
+                <td>
+                    <label class="users-table__checkbox">
+                        <input type="checkbox" class="check">
+                    </label>
+                </td>
+                <td>${data.name}</td>
+                <td>
+                    <div class="pages-table-img">
+                        ${data.latitude}
+                    </div>
+                </td>
+                <td>${data.longitude}</td>
+                <td>
+                <button class="btn btn-danger btn-sm" onclick="removeRow('${data.destination_id}')">삭제</button>
+            </td>
+                <td><input type="hidden" name="destination_id" value="${data.destination_id}"></td>
+                <td><input type="hidden" name="loginid" value="<%= loginid %>"></td>
+            </tr>`;
+        infoTableBody.innerHTML += tableRow;
+    }
+
+    // 드롭다운에서 선택된 마커의 순서에 따라 테이블에 추가
+    $('#markerList').sortable({
+        update: function (event, ui) {
+            updateTableOrder();
+        }
+    });
+
+    // 드롭다운을 닫을 때 순서 변경을 적용
+    $('#markerList').on('hidden.bs.dropdown', function () {
+        updateTableOrder();
+    });
+
+    // 테이블 순서 업데이트 함수
+    function updateTableOrder() {
+        var tableRow = '';
+        $('#markerList img').each(function () {
+            var markerIndex = $(this).index();
+            addInfoToTable(markerData[markerIndex]);
+        });
+    }
+</script>
+
+
+</body>
+
+</html>

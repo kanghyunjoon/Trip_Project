@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> 📋여행 리뷰 게시판📋 </title>
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="./img/svg/logo.svg" type="image/x-icon">
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="C:\Users\82107\OneDrive\바탕 화면\p프로젝트\Trip\src\style.min.css">
+  <script type="text/javascript" src="https://openapi.map.naver.com/openapi/v3/maps.js?ncpClientId=1phccio0oi"></script>
+
+</head>
+<style>
+  .main-title {
+    font-size: 28px;
+    background-color: rgb(4, 4, 78);
+    color: white;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-cards-info {
+    font-size: 22px;
+    
+  }
+
+  .stat-cards-item {
+    width: 420%;
+    display: flex;
+    flex-direction: flex-end;
+    align-items: flex-start;
+  }
+
+  .post_area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .btn_good {
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    margin-right: 10px;
+    margin-left:1000px;
+  }
+
+  .btn_sharing {
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+
+  .stat-cards-info__num,
+  .stat-cards-info__title {
+    font-size: 21px;
+  }
+
+  .stat-cards-info__title {
+    margin-bottom: 10px;
+  }
+
+  .user_expression {
+    /* 사용자 의사표현 스타일 */
+    
+    margin: button 10px;
+    text-align: center;
+    margin-bottom: 20px; 
+    padding: 10px; /* 여백 추가 */
+    font-size: 20px; /* 글자 크기 키우기 */
+    
+  }
+
+  .user_expression .txt {
+    padding: 10px;
+    
+  }
+
+  .user_expression .form {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .user_expression .form span {
+    margin-right: 20px;
+  }
+
+  .travel_talk {
+  margin-top: 40px;
+}
+
+.travel_talk h3 {
+  color: rgb(4, 4, 78);
+  font-size: 28px;
+  padding: 10px;
+  text-align: center;
+}
+
+.travel_talk .write {
+  background-color: #f8f8f8;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.travel_talk .form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.travel_talk .form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  resize: vertical;
+}
+
+.travel_talk .form button {
+  font-size: 16px;
+  background-color: rgb(4, 4, 78);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.travel_talk .comments {
+  margin-top: 20px;
+}
+
+.travel_talk .comment {
+  background-color: #f8f8f8;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+/* Optional: Style for comment author and timestamp */
+.travel_talk .comment .author {
+  font-weight: bold;
+}
+
+.travel_talk .comment .timestamp {
+  color: #777;
+  font-size: 12px;
+}
+
+ /* Styling for Map Section */
+.map-section {
+  margin-top: 20px;
+}
+
+#map {
+    width: 100%;
+    height: 400px;
+}
+
+#markerList {
+    list-style: none;
+    padding: 0;
+    display: flex;
+}
+
+#markerList li {
+    margin-right: 10px;
+}
+
+#markerList img {
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+}
+</style>
+<body>
+  <!-- ! Body -->
+  <div class="page-flex">
+    <div class="main-wrapper">
+      <main class="main users chart-page" id="skip-target">
+        <div class="container">
+          <!-- 여행 리뷰 게시판 헤더 -->
+          <a href="/">
+          <h2 class="main-title">📋여행 리뷰 게시판📋</h2>
+        </a>
+
+          <input type="hidden" id="markerData" value='<%= JSON.stringify(markerData) %>'>
+          
+          <div class="row stat-cards">
+            <div class="col-md-6 col-xl-3">
+              <article class="stat-cards-item">
+                <div class="stat-cards-icon primary">
+                  <i data-feather="bar-chart-2" aria-hidden="true"></i>
+                </div>
+                <div class="stat-cards-info">
+                  <p class="stat-cards-info__num"><%= markerData[0].schedule_name%></p>
+                  <p class="stat-cards-info__title">지역 : 서울 중구</p>
+                  <p class="stat-cards-info__title"> 총거리 : 2.5km </p><br>
+                  <p>
+                    <% for (var i = 0; i < markerData.length; i++) { %>
+                        <%= markerData[i].destination_name %>
+                        <% if (i < markerData.length - 1) { %>
+                            ➡️
+                        <% } %>
+                    <% } %>
+                  </p>
+                  <div class="post_area">
+                    <button type="button" class="btn_good" onclick="setLike();">
+                      <span class="ico">좋아요</span>
+                      <span class="num" id="conLike"></span>
+                    </button>
+                    <button type="button" class="btn_sharing" onclick="openShare();">
+                      <span class="ico"> 공유하기</span>
+                      <span class="num" id="conShare"></span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+             
+            </div>
+            
+          </div>
+         <!-- Map Section -->
+<div class="map-section">
+  <!-- 네이버 지도를 표시할 영역 -->
+  <div id="map"></div>
+
+  
+</div>
+          <!-- 사용자 의사표현 제공 섹션 -->
+          <div class="user_expression">
+            <div class="txt">
+              <strong id="uriTitle">해당 여행지가 마음에 드시나요?</strong>
+              <p><br>평가를 해주시면 개인화 추천 시 활용하여 최적의 여행지를 추천해 드리겠습니다.</p>
+            </div>
+            <div class="form">
+              <span class="good">
+                <input type="radio" id="expressionForm01" name="userExpression">
+                <label for="expressionForm01" onclick="clickUserExpressionLog(0)">좋아요!</label>
+              </span>
+              <span class="not">
+                <input type="radio" id="expressionForm02" name="userExpression">
+                <label for="expressionForm02" onclick="clickNotLikeExpression()">별로예요</label>
+              </span>
+            </div>
+          </div>
+
+          <!-- 여행톡 섹션 -->
+          <div class="travel_talk">
+            <h3 class="blind">여행톡</h3>
+            <div id="replyGo">
+              <div class="replyWrap">
+                <div class="write" id="writeReview">
+                  <div class="form">
+                   
+                    <form name="tform" id="tform">
+                      <span class="writeForm"><textarea name="" rows="" id="comment" placeholder="소중한 댓글을 남겨주세요." cols="" onkeydown="commentresize(this);"></textarea></span>
+                      <button type="button">등록</button>
+                    </form>
+                    
+                  </div>
+                  <p><br>등록된 댓글이 없습니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+      </main>
+    </div>
+  </div>
+
+  <!-- Chart library -->
+  <script src="./plugins/chart.min.js"></script>
+  <!-- Icons library -->
+  <script src="plugins/feather.min.js"></script>
+  <!-- Custom scripts -->
+  <script src="js/script.js"></script>
+
+  <script>
+    // 네이버 지도 초기화
+    var map = new naver.maps.Map('map', {
+        center: new naver.maps.LatLng(37.5665, 126.9780), // 초기 중심 좌표
+        zoom: 13, // 초기 줌 레벨
+    });
+  
+    // 서버에서 받아온 markerData 사용
+    var markerData = JSON.parse(document.getElementById('markerData').value);
+  
+    // 이미지 파일 경로 배열
+    var imagePaths = [
+        '/images/number1.png',
+        '/images/number2.png',
+        '/images/number3.png',
+        '/images/number4.png',
+        '/images/number5.png',
+        '/images/number6.png',
+        '/images/number7.png',
+        '/images/number8.png',
+        '/images/number9.png',
+        '/images/number10.png',
+        // 추가적인 이미지 파일 경로를 배열로 추가
+    ];
+  
+    // 마커 객체들을 저장할 배열
+    var markers = [];
+  
+  
+    // 마커들을 지도에 추가
+    for (var i = 0; i < markerData.length; i++) {
+        var data = markerData[i];
+  
+        // 마커 생성
+        var marker = new naver.maps.Marker({
+            position: new naver.maps.LatLng(data.latitude, data.longitude),
+            map: map,
+            icon: {
+                content: '<img src="' + imagePaths[i] + '" style="width:32px;height:32px;">',
+                anchor: new naver.maps.Point(16, 16) // 이미지 앵커
+            }
+        });
+  
+        // 정보창 생성
+        var infoWindow = new naver.maps.InfoWindow({
+            content: '<div style="padding:5px;">' + data.destination_name + '</div>',
+        });
+  
+        // 클로저를 사용하여 이벤트 핸들러 정의
+        (function (marker, infoWindow, position, index) {
+            // 마커를 클릭하면 정보창 열림
+            naver.maps.Event.addListener(marker, 'click', function (e) {
+                infoWindow.open(map, marker);
+                // 클릭한 마커의 위치로 지도 중심 이동
+                map.setCenter(position);
+  
+                // 테이블에 정보 추가
+                addInfoToTable(markerData[index]);
+            });
+  
+            // 이미지를 클릭하면 해당 마커의 정보창 열림
+            var imageElement = document.createElement('img');
+            imageElement.src = imagePaths[index];
+            imageElement.alt = 'Marker ' + (index + 1);
+            imageElement.addEventListener('click', function () {
+                naver.maps.Event.trigger(marker, 'click');
+            });
+  
+        })(marker, infoWindow, marker.getPosition(), i);
+  
+        // 마커 객체 배열에 추가
+        markers.push(marker);
+    }
+    // Polyline으로 마커들 간의 경로 그리기
+    var polyline = new naver.maps.Polyline({
+        map: map,
+        path: markers.map(marker => marker.getPosition()),
+        strokeColor: '#ff0000',
+        strokeWeight: 2
+    });
+  
+    // 초기 지도 중심을 첫 번째 마커의 위치로 설정
+    map.setCenter(new naver.maps.LatLng(markerData[0].latitude, markerData[0].longitude));
+  
+  </script>
+  
+</body>
+
+</html>

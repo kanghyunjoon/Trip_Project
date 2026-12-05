@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>요기서 놀자 - 회원가입 </title>
+  
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/jquery-3.6.4.js"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+  <style>
+    @font-face {
+      font-family: 'SUITE-Regular';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/SUITE-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      font-family: 'SUITE-Regular', sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-size: 19px;
+    }
+
+    .navbar-dark {
+      background-color: #343a40;
+    }
+
+    .navbar-dark .navbar-brand {
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .container {
+      margin: 20px;
+    }
+
+    .form-container {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      max-width: 700px;
+      margin: 20px auto;
+    }
+
+    h2 {
+      color: #343a40;
+      border-bottom: 2px solid #343a40;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #343a40;
+    }
+
+    .form-check-input {
+      margin-top: 5px;
+    }
+
+    .btn-primary {
+      background-color: #01172f;
+      border-color: #031b35;
+      display: block;
+      margin: 20px auto;
+      color:#ffffff;
+      width: 90px; 
+      height: 40px;
+
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+      border-color: #0056b3;
+    }
+
+    .slider-label {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Additional Styles for Category Form */
+    #categoryForm {
+      max-width: 700px;
+      margin: 20px auto;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .form-container {
+        margin: 20px;
+      }
+    }
+    .motives-container {
+      margin-top: 20px;
+    }
+
+    .motives-container label {
+      font-weight: bold;
+      color: #343a40;
+    }
+
+    .motives-container .form-check {
+      margin-bottom: 10px;
+    }
+
+    /* 여행 동기 선택값 저장을 위한 hidden input 스타일 추가 */
+    .motives-container input[type="hidden"] {
+      display: none;
+    }
+    .form-row {
+    margin-bottom: 20px; 
+  }
+
+  .form-group {
+    margin-bottom: 15px; 
+  }
+ 
+  .custom-form-group {
+    margin-bottom: 15px; 
+  }
+  
+  </style>
+ 
+</head>
+
+<body>
+
+  <!-- 네비게이션 바 -->
+  <nav class="navbar navbar-dark navbar-expand-lg">
+    <a class="navbar-brand" href="/">✈️요기서 놀자✈️</a>
+  </nav>
+  <div class="container form-container">
+    <h2>회원 정보</h2>
+  <form action="/mypage" method="post">
+    <div>
+      
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="inputGender">성별</label>
+          <select id="inputGender" class="form-control" name="GENDER">
+            <option selected>선택...</option>
+            <option value="남">남</option>
+            <option value="여">여</option>
+          </select>
+        </div>
+        <div class="form-group col-md-6">
+          <label for="inputAge">나이</label>
+          <input type="number" class="form-control" name="AGE" id="inputAge" placeholder="나이" step="10">
+        </div>
+
+      </div>
+      <div class="custom-form-group">
+        <label for="INCOME">월 평균 소득:</label>
+        <select id="INCOME" name="INCOME">
+            <option value="" selected>선택하세요</option>
+            <option value="0">월평균 100만원 미만</option>
+            <option value="1">월평균 100만원 ~ 200만원 미만</option>
+            <option value="2">월평균 200만원 ~ 300만원 미만</option>
+            <option value="3">월평균 300만원 ~ 400만원 미만</option>
+            <option value="4">월평균 400만원 ~ 500만원 미만</option>
+            <option value="5">월평균 500만원 ~ 600만원 미만</option>
+            <option value="6">월평균 600만원 ~ 700만원 미만</option>
+            <option value="7">월평균 700만원 ~ 800만원 미만</option>
+            <option value="8">월평균 800만원 ~ 900만원 미만</option>
+            <option value="9">월평균 900만원 ~ 1,000만원 미만</option>
+            <option value="10">월평균 1,000만원 이상</option>
+        </select>
+      </div>
+
+      <div class="custom-form-group">
+        <label for="SIDO">시/도:</label>
+        <input type="text" id="SIDO" name="SIDO">
+      </div>
+      <div class="custom-form-group">
+        <label for="GUNGU">구/군:</label>
+        <input type="text" id="GUNGU" name="GUNGU">
+      </div>
+      <div class="custom-form-group">
+        <label for="TRAVEL_NUM">여행 횟수:</label>
+        <input type="number" id="TRAVEL_NUM" name="TRAVEL_NUM">
+      </div>
+      <div class="custom-form-group">
+        <label for="TRAVEL_COMPANIONS_NUM">동행 인원 수:</label>
+        <input type="number" id="TRAVEL_COMPANIONS_NUM" name="TRAVEL_COMPANIONS_NUM">
+      </div>
+    
+    <div class="motive-container container form-container">
+        <h2>여행목적 </h2>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ1" name="travelPriorityMotive" value="1">
+          <label class="form-check-label" for="travelMotive1">쇼핑</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ2" name="travelPriorityMotive" value="2">
+          <label class="form-check-label" for="travelMotive2">테마파크, 놀이시설, 동/식물원 방문</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ3" name="travelPriorityMotive" value="3">
+          <label class="form-check-label" for="travelMotive3">역사 유적지 방문</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ4" name="travelPriorityMotive" value="4">
+          <label class="form-check-label" for="travelMotive4">시티투어</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ5" name="travelPriorityMotive" value="5">
+          <label class="form-check-label" for="travelMotive5">야외 스포츠, 레포츠 활동</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ6" name="travelPriorityMotive" value="6">
+          <label class="form-check-label" for="travelMotive6">지역 문화예술/공연/전시시설 관람</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ7" name="travelPriorityMotive" value="7">
+          <label class="form-check-label" for="travelMotive7">유흥/오락(나이트라이프)</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ8" name="travelPriorityMotive" value="8">
+          <label class="form-check-label" for="travelMotive8">캠핑</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ9" name="travelPriorityMotive" value="9">
+          <label class="form-check-label" for="travelMotive9">지역 축제/이벤트 참가</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ10" name="travelPriorityMotive" value="10">
+          <label class="form-check-label" for="travelMotive10">온천/스파</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ11" name="travelPriorityMotive" value="11">
+          <label class="form-check-label" for="travelMotive11">교육/체험 프로그램 참가</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ12" name="travelPriorityMotive" value="12">
+          <label class="form-check-label" for="travelMotive12">드라마 촬영지 방문</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ13" name="travelPriorityMotive" value="13">
+          <label class="form-check-label" for="travelMotive13">종교/성지 순례</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ21" name="travelPriorityMotive" value="21">
+          <label class="form-check-label" for="travelMotive21">Well-ness 여행</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ22" name="travelPriorityMotive" value="22">
+          <label class="form-check-label" for="travelMotive22">SNS 인생샷 여행</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ23" name="travelPriorityMotive" value="23">
+          <label class="form-check-label" for="travelMotive23">호캉스 여행</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ24" name="travelPriorityMotive" value="24">
+          <label class="form-check-label" for="travelMotive24">신규 여행지 발굴</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ25" name="travelPriorityMotive" value="25">
+          <label class="form-check-label" for="travelMotive25">반려동물 동반 여행</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ26" name="travelPriorityMotive" value="26">
+          <label class="form-check-label" for="travelMotive26">인플루언서 따라하기 여행</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ27" name="travelPriorityMotive" value="27">
+          <label class="form-check-label" for="travelMotive27">친환경 여행(플로깅 여행)</label>
+        </div>
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="travelQ28" name="travelPriorityMotive" value="28">
+          <label class="form-check-label" for="travelMotive28">등반 여행</label>
+        </div>
+      </div>
+      
+       
+      
+     
+        
+      <div class="motive-container container form-container">
+        <h2>여행 성향</h2> 
+        <div>
+          <label for="TRAVEL_STYL_1">여행 성향 : 자연 vs 도시</label>
+          <div id="travelStyleSlider1"></div>
+          <input type="hidden" id="TRAVEL_STYL_1" name="TRAVEL_STYL_1">
+          <div class="slider-label" id="travelStyleLabel1">선택: 중립</div>
+        </div>
+  
+        <div>
+          <label for="TRAVEL_STYL_2">여행 성향 : 숙박 vs 당일</label>
+          <div id="travelStyleSlider2"></div>
+          <input type="hidden" id="TRAVEL_STYL_2" name="TRAVEL_STYL_2">
+          <div class="slider-label" id="travelStyleLabel2">선택: 중립</div>
+        </div>
+        
+        <div>
+          <label for="TRAVEL_STYL_3">여행 성향 : 새로운 지역 vs 익숙한 지역</label>
+          <div id="travelStyleSlider3"></div>
+          <input type="hidden" id="TRAVEL_STYL_3" name="TRAVEL_STYL_3">
+          <div class="slider-label" id="travelStyleLabel3">선택: 중립</div>
+        </div>
+  
+        <div>
+          <label for="TRAVEL_STYL_4">여행 성향 : 편하지만 비싼 숙소 vs 불편하지만 저렴한 숙소</label>
+          <div id="travelStyleSlider4"></div>
+          <input type="hidden" id="TRAVEL_STYL_4" name="TRAVEL_STYL_4">
+          <div class="slider-label" id="travelStyleLabel4">선택: 중립</div>
+        </div>
+        <div>
+          <label for="TRAVEL_STYL_5">여행 성향 : 휴양/휴식 vs 체험활동 </label>
+          <div id="travelStyleSlider5"></div>
+          <input type="hidden" id="TRAVEL_STYL_5" name="TRAVEL_STYL_5">
+          <div class="slider-label" id="travelStyleLabel5">선택: 중립</div>
+        </div>
+        <div>
+          <label for="TRAVEL_STYL_6">여행 성향 : 잘 알려지지 않은 방문지 vs 알려진 방문지</label>
+          <div id="travelStyleSlider6"></div>
+          <input type="hidden" id="TRAVEL_STYL_6" name="TRAVEL_STYL_6">
+          <div class="slider-label" id="travelStyleLabel6">선택: 중립</div>
+        </div>
+        <div>
+          <label for="TRAVEL_STYL_7">여행 성향 : 계획에 따른 여행 vs 상황에 따른 여행 코드 </label>
+          <div id="travelStyleSlider7"></div>
+          <input type="hidden" id="TRAVEL_STYL_7" name="TRAVEL_STYL_7">
+          <div class="slider-label" id="travelStyleLabel7">선택: 중립</div>
+        </div>
+        <div>
+          <label for="TRAVEL_STYL_8">여행 성향 : 사진 촬영 중요하지 않음 vs 사진 촬영 중요 </label>
+          <div id="travelStyleSlider8"></div>
+          <input type="hidden" id="TRAVEL_STYL_8" name="TRAVEL_STYL_8">
+          <div class="slider-label" id="travelStyleLabel8">선택: 중립</div>
+        </div>
+      <div class="motive-container container form-container">
+        <h2>여행 동기</h2> 
+       
+          <div class="form-check">
+            <input type="radio" class="form-check-input" id="travelMotive1" name="travelMotive" value="1">
+            <label class="form-check-label" for="travelMotive1">일상적인 환경 및 역할에서의 탈출, 지루함 탈피</label>
+          </div>
+          <div class="form-check">
+            <input type="radio" class="form-check-input" id="travelMotive2" name="travelMotive" value="2">
+            <label class="form-check-label" for="travelMotive2">쉴 수 있는 기회, 육체 피로 해결 및 정신적인 휴식</label>
+          </div>
+          <div class="form-check">
+            <input type="radio" class="form-check-input" id="travelMotive3" name="travelMotive" value="3">
+            <label class="form-check-label" for="travelMotive3">여행 동반자와의 친밀감 및 유대감 증진</label>
+          </div>
+          <div class="form-check">
+            <input type="radio" class="form-check-input" id="travelMotive4" name="travelMotive" value="4">
+            <label class="form-check-label" for="travelMotive4">진정한 자아 찾기 또는 자신을 되돌아볼 기회 찾기</label>
+          </div>
+          <div class="form-check">
+            <input type="radio" class="form-check-input" id="travelMotive5" name="travelMotive" value="5">
+            <label class="form-check-label" for="travelMotive5">SNS 사진 등록 등 과시</label>
+          </div>
+          <div class="form-check">
+            <input type="radio" class="form-check-input" id="travelMotive6" name="travelMotive" value="6">
+            <label class="form-check-label" for="travelMotive6">운동, 건강 증진 및 충전</label>
+          </div>
+          <div class="form-check">
+            <input type="radio" class="form-check-input" id="travelMotive7" name="travelMotive" value="7">
+            <label class="form-check-label" for="travelMotive7">새로운 경험 추구</label>
+          </div>
+          <div class="form-check">
+            <input type="radio" class="form-check-input" id="travelMotive8" name="travelMotive" value="8">
+            <label class="form-check-label" for="travelMotive8">역사 탐방, 문화적 경험 등 교육적 동기</label>
+          </div>
+          <div class="form-check">
+            <input type="radio" class="form-check-input" id="travelMotive9" name="travelMotive" value="9">
+            <label class="form-check-label" for="travelMotive9">특별한 목적(칠순여행, 신혼여행, 수학여행, 인센티브여행)</label>
+          </div>
+          <div class="form-check">
+            <input type="radio" class="form-check-input" id="travelMotive10" name="travelMotive" value="10">
+            <label class="form-check-label" for="travelMotive10">기타</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-primary">저장</button>
+        </div>
+   
+  </form>
+  </div>
+ 
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script>
+   function applyFilter() {
+      var selectedCategories = document.querySelectorAll('input[name="category"]:checked');
+
+      if (selectedCategories.length > 0) {
+        var selectedValues = Array.from(selectedCategories).map(category => category.value);
+        alert("Selected categories: " + selectedValues.join(', '));
+        // 선택된 카테고리에 대한 추가적인 작업을 수행할 수 있습니다
+      } else {
+        alert("카테고리를 선택하세요.");
+      }
+    }
+  </script>
+
+<script>
+  $(function () {
+  var labels = [
+    ["자연 매우 선호", "자연 매우 약간 선호", "자연 약간 선호", "중립", "도시 약간 선호", "도시 매우 약간 선호", "도시 매우 선호"],
+    ["숙박 매우 선호", "숙박 매우 약간 선호", "숙박 약간 선호", "중립", "당일 약간 선호", "당일 매우 약간 선호", "당일 매우 선호"],
+    ["새로운 지역 매우 선호", "새로운 지역 매우 약간 선호", "새로운 지역 약간 선호", "중립", "익숙한 지역 약간 선호", "익숙한 지역 매우 약간 선호", "익숙한 지역 매우 선호"],
+    ["편하지만 비싼 숙소 매우 선호", "편하지만 비싼 숙소 매우 약간 선호", "편하지만 비싼 숙소 약간 선호", "중립", "불편하지만 저렴한 숙소 약간 선호", "불편하지만 저렴한 숙소 매우 약간 선호", "불편하지만 저렴한 숙소 매우 선호"],
+    ["휴양/휴식 선호", "휴양/휴식  매우 약간 선호", "휴양/휴식  약간 선호", "중립", "체험활동 약간 선호", "체험활동 매우 약간 선호", "체험활동 매우 선호"],
+    ["잘 알려지지 않은 방문지 매우 선호", "잘 알려지지 않은 방문지 매우 약간 선호", "잘 알려지지 않은 방문지 약간 선호", "중립", "알려진 방문지 약간 선호", "알려진 방문지 매우 약간 선호", "알려진 방문지 매우 선호"],
+    ["계획에 따른 여행 매우 선호", "계획에 따른 여행 매우 약간 선호", "계획에 따른 여행 약간 선호", "중립", "상황에 따른 여행 약간 선호", "상황에 따른 여행 매우 약간 선호", "상황에 따른 여행 매우 선호"],
+    ["사진촬영 중요하지 않음 매우 선호", "사진촬영 중요하지 않음 매우 약간 선호", "사진촬영 중요하지 않음 약간 선호", "중립", "사진 촬영 중요 약간 선호", "사진 촬영 중요 매우 약간 선호", "사진 촬영 중요 매우 선호"]
+  ];
+
+  function updateSliderLabel(labelId, value, labels) {
+    $(labelId).text("선택: " + labels[value]);
+  }
+
+  // 여행 성향 1부터 8까지의 슬라이더 설정
+  for (var i = 1; i <= 8; i++) {
+    (function (index) {
+      $("#travelStyleSlider" + index).slider({
+        min: 0,
+        max: 6,
+        slide: function (event, ui) {
+          $("#TRAVEL_STYL_" + index).val(ui.value);
+          updateSliderLabel("#travelStyleLabel" + index, ui.value, labels[index - 1]);
+        }
+      });
+      updateSliderLabel("#travelStyleLabel" + index, 3, labels[index - 1]);
+    })(i);
+  }
+});
+</script>
+  <script>
+    // 여행 동기 선택 값 저장
+    $('#travelMotive').change(function () {
+      var selectedMotive = $(this).val();
+      $('#TRAVEL_MOTIVE_1').val(selectedMotive);
+    });
+     // 여행 목적  선택 값 저장
+     $('input[name="travelPriorityMotive"]').change(function () {
+      var selectedPriorityMotive = $(this).val();
+      $('#TRAVEL_PRIORITY_MOTIVE_1').val(selectedPriorityMotive);
+    });
+    // 초기 선택값 없음으로 설정
+    $(document).ready(function () {
+      $('input[name="travelMotive"]').prop('checked', false);
+      $('#TRAVEL_MOTIVE_1').val("");
+
+      $('input[name="travelPriorityMotive"]').prop('checked', false);
+      $('#TRAVEL_PRIORITY_MOTIVE_1').val("");
+    });
+    
+  </script>
+</body>
+
+</html>

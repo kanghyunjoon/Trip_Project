@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>여행지 추천 시스템</title>
+</head>
+<body>
+    <form action="/model/predict" method="post">
+        <input type="text" class="form-control" name="sido" id="sido" value="<%=results[0].SIDO%>">
+        <input type="text" class="form-control" name="gungo" id="gungu" value="<%=results[0].GUNGU%>">
+        <input type="text" class="form-control" name="travelP" id="travelP" value="<%=results[0].TRAVEL_MISSION_PRIORITY%>">
+        <input type="text" class="form-control" name="gender" id="gender" value="<%=results[0].GENDER%>">
+        <input type="text" class="form-control" name="age" id="age" value="<%=results[0].AGE_GRP%>">
+        <input type="text" class="form-control" name="income" id="income" value="<%=results[0].INCOME%>">
+        <input type="text" class="form-control" name="travelST1" id="travelST1" value="<%=results[0].TRAVEL_STYL_1%>">
+        <input type="text" class="form-control" name="travelST2" id="travelST2" value="<%=results[0].TRAVEL_STYL_2%>">
+        <input type="text" class="form-control" name="travelST3" id="travelST3" value="<%=results[0].TRAVEL_STYL_3%>">
+        <input type="text" class="form-control" name="travelST4" id="travelST4" value="<%=results[0].TRAVEL_STYL_4%>">
+        <input type="text" class="form-control" name="travelST5" id="travelST5" value="<%=results[0].TRAVEL_STYL_5%>">
+        <input type="text" class="form-control" name="travelST6" id="travelST6" value="<%=results[0].TRAVEL_STYL_6%>">
+        <input type="text" class="form-control" name="travelST7" id="travelST7" value="<%=results[0].TRAVEL_STYL_7%>">
+        <input type="text" class="form-control" name="travelST8" id="travelST8" value="<%=results[0].TRAVEL_STYL_8%>">
+
+        <input type="text" class="form-control" name="travelM" id="travelM" value="<%=results[0].TRAVEL_MOTIVE_1%>">
+        <input type="text" class="form-control" name="travelN" id="travelN" value="<%=results[0].TRAVEL_NUM%>">
+        <input type="text" class="form-control" name="travelCN" id="travelCN" value="<%=results[0].TRAVEL_COMPANIONS_NUM%>">
+        <button type="submit">추천 받기</button>
+    </form>
+    <div id="predictionResult"></div>
+<!-- <script>
+  document.getElementById('predictForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      fetch('/predict', {
+          method: 'POST',
+          body: JSON.stringify(Object.fromEntries(formData)),
+          headers: {
+              'Content-Type': 'application/json'
+          }
+      })
+      .then(response => response.text())
+      .then(data => {
+          document.getElementById('predictionResult').innerText = data;
+      })
+      .catch(error => {
+          console.error('Error:', error);
+        });
+  });
+</script> -->
+</body>
+</html>
