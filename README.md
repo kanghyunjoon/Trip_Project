@@ -1,105 +1,11 @@
 Project Information
 
-개발 기간: 2023.09 ~ 2023.12
+**데이터 전처리**
+tn_visit_area_info_방문지정보_A에서 VISIT_AREA_TYPE_CD값이 1~8인 행들만 추출하여 방문지로 지정.
+방문지의 주소인 LONTO_ADDR에서 SIDO, GUNGU 변수생성
+여행객 Master_A 데이터에서 목표하는 유저정보 특성을 추출 후 
+각 여행자가 간 여행지를 맞추어 통합데이터 관광지 추천시스템 Trainset_A,관광지 추천시스템 Testset_A 생성
 
-담당 역할: AI Model Development
-
-프로젝트명: 요기서 놀자
-
-Tech Stack
-
-Category
-
-Technology
-
-AI / ML
-
-Python, CatBoost
-
-Data Processing
-
-Pandas
-
-Backend
-
-Node.js, Express
-
-Frontend
-
-EJS, JavaScript, Bootstrap, jQuery
-
-Database
-
-MySQL
-
-Map API
-
-Naver Maps API
-
-AI Pipeline
-
-사용자 프로필 데이터 입력
-
-지역별 관광지 후보군 추출
-
-사용자 정보 및 관광지 특성 결합
-
-결측치 처리 및 입력 특성 정렬
-
-CatBoost Regressor 기반 점수 예측
-
-예측 점수 기준 내림차순 정렬
-
-상위 최대 10개 관광지 추천
-
-JSON 형식으로 웹 서버에 결과 반환
-
-Dataset
-
-Dataset
-
-Records
-
-Original Visit Area Data
-
-20,796
-
-Destination Candidate Data
-
-664
-
-Model Input Features
-
-23
-
-Main Features
-
-Personalized Destination Recommendation
-
-User Profile Management
-
-Python and Node.js Integration
-
-Map-based Destination Visualization
-
-Travel Schedule Management
-
-Travel Course Management
-
-Project Structure
-
-Travel-Recommendation-System/
-├── model/
-│   ├── predict.py
-│   ├── catboost_model_A.pkl
-│   └── datasets
-├── lib/
-│   └── db.js
-├── views/
-├── public/
-├── server.js
-├── package.json
-└── README.md
 
 My Contribution
 
